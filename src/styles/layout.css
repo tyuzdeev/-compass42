@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Шапка и подвал
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--c-white);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  height: var(--header-h);
+}
+
+.site-header__logo {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.site-header__logo img {
+  height: 2.75rem;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 100%;
+  margin-left: auto;
+}
+
+.nav__link {
+  height: 100%;
+  padding: 0 var(--s-3);
+  border: none;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--c-text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav__link:hover {
+  color: var(--c-blue);
+}
+
+.nav__link--active {
+  color: var(--c-ink);
+  font-weight: 700;
+  border-bottom-color: var(--c-red);
+}
+
+.nav__cta {
+  margin-left: var(--s-3);
+}
+
+.nav__phone {
+  display: none;
+}
+
+.site-header__phone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--c-line);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.site-header__phone strong {
+  font-size: 1.1875rem;
+  color: var(--c-ink);
+}
+
+.site-header__phone span {
+  font-size: 0.875rem;
+  color: var(--c-muted);
+}
+
+.site-header__burger {
+  display: none;
+  margin-left: auto;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--c-blue);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  color: var(--c-blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+  background-color: var(--c-ink);
+  color: #b4c2d0;
+  padding: var(--s-7) 0 var(--s-5);
+  font-size: 0.9375rem;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.2fr;
+  gap: var(--s-7);
+  padding-bottom: var(--s-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.site-footer__title {
+  margin-bottom: var(--s-3);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+.site-footer p + p {
+  margin-top: var(--s-2);
+}
+
+.site-footer a {
+  color: var(--c-white);
+}
+
+.site-footer__links {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.site-footer__links button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--c-white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-footer__links button:hover {
+  text-decoration: underline;
+}
+
+.site-footer__bottom {
+  padding-top: var(--s-5);
+  font-size: 0.875rem;
+  color: #8ea2b6;
+}
+
+@media (max-width: 1060px) {
+  .site-header__phone {
+    display: none;
+  }
+
+  .site-header__burger {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: auto;
+    margin: 0;
+    padding: var(--s-2) var(--s-5) var(--s-5);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--c-white);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .nav--open {
+    display: flex;
+  }
+
+  .nav__link {
+    height: auto;
+    padding: var(--s-3) 0;
+    border: none;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+  }
+
+  .nav__link--active {
+    color: var(--c-blue);
+    border-bottom-color: var(--c-line);
+  }
+
+  .nav__phone {
+    display: block;
+    padding: var(--s-4) 0 var(--s-1);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+
+  .nav__cta {
+    margin: var(--s-3) 0 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 3.75rem;
+  }
+
+  .site-header__logo img {
+    height: 2.25rem;
+  }
+
+  .nav {
+    padding: var(--s-2) var(--s-4) var(--s-5);
+  }
+}
