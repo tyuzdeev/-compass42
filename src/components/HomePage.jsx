@@ -1,120 +1,105 @@
 import { contactsData } from '../data/contacts'
 import { servicesList } from '../data/services'
-import ParcelPlan from './ParcelPlan'
-import ServiceRow from './ServiceRow'
-
-const heroFacts = [
-  'Работаем с 2019 года',
-  'Выезжаем на своём транспорте в удобное время',
-  contactsData.regions,
-]
-
-const steps = [
-  { title: 'Заявка и консультация', text: 'Уточняем задачу, проверяем имеющиеся документы и согласовываем стоимость.' },
-  { title: 'Выезд на объект', text: 'Инженер приезжает на участок, выполняет геодезическую съёмку и необходимые замеры.' },
-  { title: 'Передача документов', text: 'Передаём готовый межевой или технический план и объясняем дальнейшие шаги.' },
-]
 
 const HomePage = ({ onNavigate, onPickService }) => {
   const waLink =
     'https://wa.me/' +
     contactsData.whatsapp +
     '?text=' +
-    encodeURIComponent('Здравствуйте! Хочу подать заявку на кадастровые работы.')
+    encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, по кадастровым услугам.')
 
   return (
-    <>
+    <div className="home-page">
       <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__text">
-            <h1 className="hero__title">Кадастровые и геодезические работы под ключ</h1>
-            <p className="hero__lead">
-              Межевание, технические планы, выдел долей и вынос границ. Берём на себя замеры,
-              расчёты и полный пакет документов для Росреестра.
+        <div className="container hero-grid">
+          <div className="hero-content">
+            <div className="hero-kicker">Кадастровые инженеры • С 2019 года</div>
+            <h1>Межевание, технические планы и геодезия под ключ</h1>
+            <p className="hero-lead">
+              Оформляем земельные участки, жилые дома и доли для Росреестра. Выезжаем на собственном
+              транспорте по Кемеровской, Новосибирской областям и Алтаю.
             </p>
-            <div className="hero__actions">
-              <button type="button" className="btn btn--primary" onClick={() => onNavigate('request')}>
+            <div className="hero-actions">
+              <button className="btn btn-primary" onClick={() => onNavigate('calculator')}>
                 Рассчитать стоимость
               </button>
-              <button type="button" className="btn btn--outline" onClick={() => onNavigate('services')}>
-                Услуги и цены
-              </button>
+              <a href={waLink} target="_blank" rel="noreferrer" className="btn btn-outline">
+                Написать в WhatsApp
+              </a>
             </div>
-            <ul className="check-list hero__facts">
-              {heroFacts.map((fact) => (
-                <li key={fact}>{fact}</li>
-              ))}
-            </ul>
           </div>
 
-          <figure className="plan">
-            <ParcelPlan />
-            <figcaption className="plan__caption">Пример схемы расположения участка, данные условные</figcaption>
-          </figure>
+          <div className="hero-facts">
+            <div className="fact-item">
+              <div className="fact-num">6+ лет</div>
+              <div className="fact-text">Практики в кадастре и геодезии</div>
+            </div>
+            <div className="fact-item">
+              <div className="fact-num">3 региона</div>
+              <div className="fact-text">Кузбасс, Новосибирская область и Алтай</div>
+            </div>
+            <div className="fact-item">
+              <div className="fact-num">Под ключ</div>
+              <div className="fact-text">От выезда с GPS до готовых документов</div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div className="section__head">
-            <h2>Услуги и цены</h2>
-            <button type="button" className="link-button" onClick={() => onNavigate('services')}>
-              Подробнее об услугах
+          <div className="section-head">
+            <div>
+              <h2>Основные направления</h2>
+              <p className="section-sub">Выберите нужную услугу, чтобы сразу перейти к расчёту</p>
+            </div>
+            <button className="link-more" onClick={() => onNavigate('services')}>
+              Все услуги и цены →
             </button>
           </div>
-          <div className="service-list">
-            {servicesList.map((item) => (
-              <ServiceRow key={item.id} item={item} onPick={onPickService} compact />
+
+          <div className="quick-grid">
+            {servicesList.slice(0, 4).map((item) => (
+              <div
+                key={item.id}
+                className="quick-card"
+                onClick={() => onPickService(item.id)}
+              >
+                <span className="quick-cat">{item.category}</span>
+                <h3>{item.title}</h3>
+                <div className="quick-bottom">
+                  <span className="quick-price">{item.priceText}</span>
+                  <span className="quick-arrow">Рассчитать →</span>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section--paper">
+      <section className="section section-muted">
         <div className="container">
-          <div className="section__head">
-            <h2>Как проходит работа</h2>
-          </div>
-          <ol className="steps">
-            {steps.map((step, index) => (
-              <li key={step.title} className="steps__item">
-                <span className="steps__num">{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container contact-band">
-          <div className="contact-band__text">
-            <h2>Уважаемые заявители!</h2>
-            <p>
-              Кадастровый центр «Компас» принимает заявки на проведение межевания земельных участков
-              и изготовление технических планов через сайт, по телефону, в WhatsApp или по почте.
-            </p>
-            <p className="muted">
-              Если телефон не отвечает более 15 секунд — подождите, пожалуйста, звонок будет
-              перенаправлен свободному специалисту.
-            </p>
-          </div>
-
-          <div className="contact-band__card">
-            <a className="contact-band__phone" href={contactsData.phoneCityLink}>{contactsData.phoneCity}</a>
-            <a className="contact-band__phone" href={contactsData.phoneMobLink}>{contactsData.phoneMob}</a>
-            <p className="contact-band__meta">{contactsData.hoursWeek}<br />{contactsData.hoursSat}</p>
-            <div className="contact-band__actions">
-              <button type="button" className="btn btn--primary" onClick={() => onNavigate('request')}>
-                Подать заявку
-              </button>
-              <a className="btn btn--outline" href={waLink} target="_blank" rel="noreferrer">WhatsApp</a>
+          <h2 className="steps-title">Как проходит работа</h2>
+          <div className="steps-grid">
+            <div className="step-card">
+              <div className="step-num">01</div>
+              <h3>Консультация</h3>
+              <p>Уточняем адрес объекта, проверяем имеющиеся документы и называем точную цену.</p>
+            </div>
+            <div className="step-card">
+              <div className="step-num">02</div>
+              <h3>Выезд инженера</h3>
+              <p>Приезжаем на участок в удобный день на своём транспорте и проводим замеры.</p>
+            </div>
+            <div className="step-card">
+              <div className="step-num">03</div>
+              <h3>Готовые документы</h3>
+              <p>Подготавливаем межевой или технический план для подачи в МФЦ и Росреестр.</p>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }
 

@@ -1,46 +1,23 @@
 import { useState } from 'react'
 import { articlesData } from '../data/articles'
 import { faqList } from '../data/faq'
-import { contactsData } from '../data/contacts'
-import PageHeader from './PageHeader'
 
-const ArticlesPage = ({ onNavigate }) => {
+const ArticlesPage = () => {
   const [activeArticle, setActiveArticle] = useState(null)
-
-  const openArticle = (article) => {
-    setActiveArticle(article)
-    window.scrollTo(0, 0)
-  }
 
   if (activeArticle) {
     return (
       <section className="section">
-        <div className="container container--narrow">
-          <button type="button" className="link-button" onClick={() => setActiveArticle(null)}>
-            ← Все статьи
+        <div className="container article-reader">
+          <button className="back-btn" onClick={() => setActiveArticle(null)}>
+            ← Вернуться к статьям
           </button>
-
-          <article className="article">
-            <div className="meta">{activeArticle.category}, чтение {activeArticle.readTime}</div>
-            <h1 className="article__title">{activeArticle.title}</h1>
-            <div className="article__body">
-              {activeArticle.text.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          </article>
-
-          <div className="article-cta">
-            <div>
-              <h2>Нужна консультация?</h2>
-              <p>Расскажите о задаче — подскажем порядок действий и стоимость.</p>
-            </div>
-            <div className="article-cta__actions">
-              <a className="article-cta__phone" href={contactsData.phoneMobLink}>{contactsData.phoneMob}</a>
-              <button type="button" className="btn btn--primary" onClick={() => onNavigate('request')}>
-                Подать заявку
-              </button>
-            </div>
+          <div className="quick-cat">{activeArticle.date}</div>
+          <h1>{activeArticle.title}</h1>
+          <div className="article-body">
+            {activeArticle.text.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
           </div>
         </div>
       </section>
@@ -50,32 +27,35 @@ const ArticlesPage = ({ onNavigate }) => {
   return (
     <section className="section">
       <div className="container">
-        <PageHeader
-          title="Статьи и частые вопросы"
-          lead="Полезные материалы для собственников земельных участков и жилых домов."
-        />
+        <div className="page-header">
+          <h1>Полезные статьи и частые вопросы</h1>
+          <p className="section-sub">
+            Простым языком о межевании, оформлении домов и документах для Росреестра.
+          </p>
+        </div>
 
-        <ul className="article-list">
-          {articlesData.map((article) => (
-            <li key={article.id} className="article-list__item">
-              <div className="meta">{article.category}, чтение {article.readTime}</div>
-              <h3>
-                <button type="button" className="article-list__link" onClick={() => openArticle(article)}>
-                  {article.title}
-                </button>
-              </h3>
-              <p>{article.short}</p>
-            </li>
+        <div className="articles-grid">
+          {articlesData.map((art) => (
+            <div key={art.id} className="article-card">
+              <div>
+                <div className="quick-cat">{art.date}</div>
+                <h3>{art.title}</h3>
+                <p>{art.short}</p>
+              </div>
+              <button className="link-more" onClick={() => setActiveArticle(art)}>
+                Читать статью →
+              </button>
+            </div>
           ))}
-        </ul>
+        </div>
 
-        <div className="faq">
+        <div className="faq-section">
           <h2>Частые вопросы</h2>
-          <div className="faq__list">
-            {faqList.map((item) => (
-              <details key={item.question} className="faq__item">
+          <div className="faq-list">
+            {faqList.map((item, index) => (
+              <details key={index} className="faq-item">
                 <summary>{item.question}</summary>
-                <p>{item.answer}</p>
+                <div className="faq-text">{item.answer}</div>
               </details>
             ))}
           </div>
