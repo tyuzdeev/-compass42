@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Шапка и подвал
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: var(--s-3) 0;
+  background-color: rgba(241, 243, 248, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.site-header__inner {
+  position: relative;
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: 4rem;
+  padding: 0 var(--s-2) 0 var(--s-5);
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.site-header__logo {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.site-header__logo img {
+  height: 2.5rem;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-left: auto;
+}
+
+.nav__link {
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.nav__link:hover {
+  background-color: var(--chalk);
+}
+
+.nav__link--active,
+.nav__link--active:hover {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+.nav__phone {
+  margin-left: var(--s-3);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav__phone:hover {
+  color: var(--blue);
+}
+
+.nav__cta {
+  margin-left: var(--s-2);
+}
+
+.site-header__burger {
+  display: none;
+  margin-left: auto;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+  margin-top: var(--s-6);
+  padding: var(--s-7) 0 var(--s-5);
+  background-color: var(--ink);
+  color: #aeb9d3;
+  font-size: 0.9688rem;
+  border-radius: var(--r-panel) var(--r-panel) 0 0;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--white);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.2fr;
+  gap: var(--s-7);
+  padding-bottom: var(--s-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.site-footer__title {
+  margin-bottom: var(--s-3);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--white);
+}
+
+.site-footer p + p {
+  margin-top: var(--s-2);
+}
+
+.site-footer a {
+  color: var(--white);
+}
+
+.site-footer a:hover {
+  color: var(--orange);
+}
+
+.site-footer__links {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.site-footer__links button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-footer__links button:hover {
+  color: var(--orange);
+}
+
+.site-footer__bottom {
+  padding-top: var(--s-5);
+  font-size: 0.875rem;
+  color: #7f8cab;
+}
+
+@media (max-width: 1020px) {
+  .site-header__burger {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + var(--s-2));
+    left: var(--s-5);
+    right: var(--s-5);
+    margin: 0;
+    padding: var(--s-3) var(--s-5) var(--s-5);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+
+  .nav--open {
+    display: flex;
+  }
+
+  .nav__link {
+    padding: var(--s-3) var(--s-3);
+    text-align: left;
+    border-radius: var(--r-field);
+  }
+
+  .nav__phone {
+    margin: var(--s-3) 0 0;
+    padding: 0 var(--s-3);
+    font-size: 1.25rem;
+  }
+
+  .nav__cta {
+    margin: var(--s-3) 0 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header__bar {
+    height: 3.5rem;
+    padding-left: var(--s-4);
+  }
+
+  .site-header__logo img {
+    height: 2.1rem;
+  }
+
+  .nav {
+    left: var(--s-4);
+    right: var(--s-4);
+  }
+}

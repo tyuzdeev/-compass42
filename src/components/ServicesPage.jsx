@@ -1,59 +1,66 @@
 import { useState } from 'react'
-import { servicesList } from '../data/services'
+import { servicesList, regionsList } from '../data/services'
+import PageHeader from './PageHeader'
+import ServiceCard from './ServiceCard'
 
 const categories = ['Все', 'Земля', 'Недвижимость', 'Геодезия']
 
 const ServicesPage = ({ onPickService }) => {
-  const [activeCat, setActiveCat] = useState('Все')
+  const [activeCategory, setActiveCategory] = useState('Все')
 
-  const filtered =
-    activeCat === 'Все'
+  const visible =
+    activeCategory === 'Все'
       ? servicesList
-      : servicesList.filter((item) => item.category === activeCat)
+      : servicesList.filter((item) => item.category === activeCategory)
 
   return (
     <section className="section">
       <div className="container">
-        <div className="page-header">
-          <h1>Услуги и ориентировочные цены</h1>
-          <p className="section-sub">
-            Точная стоимость зависит от площади объекта и комплектности документов.
-          </p>
-        </div>
+        <PageHeader
+          title="Услуги и цены"
+          lead="Цены ориентировочные: точная стоимость зависит от адреса, площади и комплектности документов."
+        />
 
-        <div className="filter-bar">
-          {categories.map((cat) => (
+        <div className="filter" role="group" aria-label="Категории услуг">
+          {categories.map((category) => (
             <button
-              key={cat}
-              className={activeCat === cat ? 'filter-btn active' : 'filter-btn'}
-              onClick={() => setActiveCat(cat)}
+              type="button"
+              key={category}
+              className={activeCategory === category ? 'filter__btn filter__btn--active' : 'filter__btn'}
+              aria-pressed={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
             >
-              {cat}
+              {category}
             </button>
           ))}
         </div>
 
-        <div className="services-list">
-          {filtered.map((item) => (
-            <div key={item.id} className="service-row">
-              <div className="service-row-info">
-                <span className="quick-cat">{item.category}</span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-              <div className="service-row-meta">
-                <div className="service-price">{item.priceText}</div>
-                <div className="service-time">Срок: {item.time}</div>
-                <button
-                  className="btn btn-primary btn-sm"
-                  onClick={() => onPickService(item.id)}
-                >
-                  Рассчитать
-                </button>
-              </div>
-            </div>
+        <div className="card-grid">
+          {visible.map((item) => (
+            <ServiceCard key={item.id} item={item} onPick={onPickService} />
           ))}
         </div>
+
+        <aside className="price-note">
+          <div>
+            <h2>Что влияет на стоимость</h2>
+            <p>
+              Площадь и сложность участка, наличие документов и расстояние до объекта. Выезд за
+              пределы Ленинска-Кузнецкого учитывается отдельно.
+            </p>
+          </div>
+          <table className="region-table">
+            <caption>Доплата за выезд</caption>
+            <tbody>
+              {regionsList.map((region) => (
+                <tr key={region.id}>
+                  <th scope="row">{region.name}</th>
+                  <td>{region.extraText}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </aside>
       </div>
     </section>
   )

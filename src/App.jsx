@@ -2,13 +2,27 @@ import { useEffect, useState } from 'react'
 import { servicesList } from './data/services'
 import Header from './components/Header'
 import HomePage from './components/HomePage'
+import AboutPage from './components/AboutPage'
 import ServicesPage from './components/ServicesPage'
-import CalculatorPage from './components/CalculatorPage'
 import ArticlesPage from './components/ArticlesPage'
 import ContactsPage from './components/ContactsPage'
+import RequestPage from './components/RequestPage'
+import PrivacyPage from './components/PrivacyPage'
 import Footer from './components/Footer'
 
-const validPages = ['home', 'services', 'calculator', 'articles', 'contacts']
+const COMPANY = 'Кадастровый центр «Компас»'
+
+const pageTitles = {
+  home: COMPANY + ' — Ленинск-Кузнецкий',
+  about: 'О компании — ' + COMPANY,
+  services: 'Услуги и цены — ' + COMPANY,
+  articles: 'Статьи и вопросы — ' + COMPANY,
+  contacts: 'Контакты — ' + COMPANY,
+  request: 'Подать заявку — ' + COMPANY,
+  privacy: 'Политика конфиденциальности — ' + COMPANY,
+}
+
+const validPages = Object.keys(pageTitles)
 
 function getPageFromHash() {
   const hash = window.location.hash.replace('#', '')
@@ -28,39 +42,39 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
+  useEffect(() => {
+    document.title = pageTitles[page]
+  }, [page])
+
   const openPage = (nextPage) => {
     setPage(nextPage)
     window.location.hash = nextPage === 'home' ? '' : nextPage
     window.scrollTo(0, 0)
   }
 
-  const pickServiceAndCalc = (serviceId) => {
+  const pickServiceAndRequest = (serviceId) => {
     setSelectedService(serviceId)
-    openPage('calculator')
+    openPage('request')
   }
 
   return (
-    <div className="app-layout">
+    <div className="app">
       <Header currentPage={page} onNavigate={openPage} />
 
-      <main className="main-content">
-        {page === 'home' && (
-          <HomePage
-            onNavigate={openPage}
-            onPickService={pickServiceAndCalc}
-          />
-        )}
-        {page === 'services' && (
-          <ServicesPage onPickService={pickServiceAndCalc} />
-        )}
-        {page === 'calculator' && (
-          <CalculatorPage
+      <main className="app__main">
+        {page === 'home' && <HomePage onNavigate={openPage} onPickService={pickServiceAndRequest} />}
+        {page === 'about' && <AboutPage onNavigate={openPage} />}
+        {page === 'services' && <ServicesPage onPickService={pickServiceAndRequest} />}
+        {page === 'articles' && <ArticlesPage onNavigate={openPage} />}
+        {page === 'contacts' && <ContactsPage onNavigate={openPage} />}
+        {page === 'request' && (
+          <RequestPage
             selectedService={selectedService}
             setSelectedService={setSelectedService}
+            onNavigate={openPage}
           />
         )}
-        {page === 'articles' && <ArticlesPage />}
-        {page === 'contacts' && <ContactsPage />}
+        {page === 'privacy' && <PrivacyPage onNavigate={openPage} />}
       </main>
 
       <Footer onNavigate={openPage} />

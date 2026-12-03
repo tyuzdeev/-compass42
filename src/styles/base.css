@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Базовые стили: токены, сброс, типографика, кнопки, формы
+   ========================================================================== */
+
+:root {
+  /* Цвета */
+  --ink: #0b1020;
+  --ink-2: #171f3a;
+  --blue: #2339ff;
+  --blue-deep: #1a2bd0;
+  --sky: #e0e6ff;
+  --orange: #ff5a1f;
+  --orange-light: #ff7a47;
+  --chalk: #f1f3f8;
+  --white: #ffffff;
+  --line: #dbe0ec;
+  --text: #1b2236;
+  --muted: #586179;
+
+  /* Шрифты */
+  --font-body: "Onest", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Шкала отступов */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+
+  /* Скругления */
+  --r-panel: 2rem;
+  --r-card: 1.5rem;
+  --r-field: 0.875rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--chalk);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  hyphens: auto;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--blue-deep);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.meta {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* ---------- Каркас ---------- */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--s-5);
+}
+
+.container--narrow {
+  max-width: 50rem;
+}
+
+.section {
+  padding: var(--s-6) 0 var(--s-8);
+}
+
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+/* Оранжевая точка в конце заголовков — фирменная деталь */
+.section__head h2::after,
+.page-header__title::after,
+.hero__title::after {
+  content: ".";
+  color: var(--orange);
+}
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn--primary {
+  background-color: var(--orange);
+  color: var(--ink);
+}
+
+.btn--primary:hover {
+  background-color: var(--orange-light);
+  color: var(--ink);
+}
+
+.btn--ink {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+.btn--ink:hover {
+  background-color: var(--ink-2);
+  color: var(--white);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--white);
+}
+
+.btn--ghost:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.btn--small {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.9375rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--blue-deep);
+}
+
+.link-button--small {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Мелкие элементы ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chips li {
+  padding: 0.4rem 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--sky);
+  color: var(--blue-deep);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.dot-list {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.dot-list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.dot-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--orange);
+}
+
+/* ---------- Формы ---------- */
+
+.field {
+  margin-bottom: var(--s-5);
+}
+
+.field label {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field select,
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  color: var(--ink);
+  background-color: var(--white);
+  border: 2px solid #c3cbdc;
+  border-radius: var(--r-field);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field select:focus,
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(35, 57, 255, 0.18);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-5);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .container {
+    padding: 0 var(--s-4);
+  }
+
+  .section {
+    padding: var(--s-5) 0 var(--s-7);
+  }
+
+  .section__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
